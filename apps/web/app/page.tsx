@@ -1,5 +1,5 @@
 import Image, { type ImageProps } from "next/image";
-import { Button } from "@repo/ui/button";
+import { Button } from "@repo/ui/components/button";
 
 type Props = Omit<ImageProps, "src"> & {
   srcLight: string;
@@ -62,9 +62,12 @@ export default function Home() {
             Read our docs
           </a>
         </div>
-        <Button appName="web">
-          Open alert
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button>Default</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="destructive">Destructive</Button>
+        </div>
       </main>
       <footer className="row-start-3 flex gap-6 [&_a]:flex [&_a]:items-center [&_a]:gap-2 [&_a:hover]:underline">
         <a
