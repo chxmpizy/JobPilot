@@ -39,22 +39,48 @@ packages/
 
 ## Run locally
 
-Requirements: Node 24+, Bun 1.2+, Python 3.12+.
+Requirements: Node 24+, Bun 1.2+, Python 3.12+ and a PostgreSQL database (a free [Neon](https://neon.tech) project works).
+
+### Frontend
 
 ```sh
-# frontend (http://localhost:3000)
 bun install
-bun run dev --filter=web
+bun run dev --filter=web    # http://localhost:3000
+```
 
-# backend (http://localhost:8000/docs)
+### Backend
+
+Install the dependencies and create your `.env`:
+
+```sh
 cd apps/api
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn main:app --reload
+cp .env.example .env
+```
+
+Set `DATABASE_URL` in `apps/api/.env` to your database. Never commit this file. Then, still in `apps/api`:
+
+```sh
+alembic upgrade head             # create the tables
+python seed.py                   # optional: add 10 sample applications
+uvicorn app.main:app --reload    # http://localhost:8000/docs
 ```
 
 Check the API is up: `curl localhost:8000/health` returns `{"status":"ok"}`.
+
+## Run the tests
+
+The tests drop and recreate every table, so they need their own database. Its name must end in `_test`, or the tests refuse to run.
+
+1. Create an empty database, for example `CREATE DATABASE jobpilot_test;`.
+2. Set `TEST_DATABASE_URL` in `apps/api/.env` to that database.
+3. From `apps/api`, with the virtualenv active, run:
+
+```sh
+pytest -v
+```
 
 ## Roadmap
 

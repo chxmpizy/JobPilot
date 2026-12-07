@@ -1,6 +1,23 @@
+# เว็บ framework: สร้าง API endpoint, ตรวจข้อมูลที่ส่งเข้ามา และสร้างหน้า /docs ให้อัตโนมัติ
 fastapi==0.165.1
+
+# server ที่รันแอป FastAPI และรับ HTTP request ([standard] = ชุดเสริมให้เร็วขึ้นและ --reload ดีขึ้น)
 uvicorn[standard]==0.55.0
+
+# ORM: อ่านและเขียนฐานข้อมูลด้วย class ของ Python แทนการเขียน SQL เอง
 sqlalchemy==2.1.10
+
+# driver ที่ SQLAlchemy ใช้คุยกับ PostgreSQL ([binary] = แบบสำเร็จรูป ไม่ต้อง compile เอง)
 psycopg[binary]==3.3.9
+
+# migration: เปลี่ยนโครงสร้างตารางให้ตรงกับ model และย้อนกลับได้
 alembic==1.20.1
+
+# อ่านค่าตั้งค่าจาก .env เช่น DATABASE_URL และตรวจชนิดข้อมูลให้
 pydantic-settings==2.16.4
+
+# รัน test ในโฟลเดอร์ tests/ (ใช้ตอนพัฒนาเท่านั้น)
+pytest==9.2.0
+
+# HTTP client ที่ TestClient ของ FastAPI ใช้ยิง request ตอน test (ใช้ตอนพัฒนาเท่านั้น)
+httpx==0.29.0
