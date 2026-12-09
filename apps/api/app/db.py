@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from app.config import settings
 
-engine = create_engine(settings.database_url)        # ตัวเชื่อมต่อ (สร้างครั้งเดียว)
+engine = create_engine(settings.database_url , pool_pre_ping=True)        # ตัวเชื่อมต่อ (สร้างครั้งเดียว)
 SessionLocal = sessionmaker(bind=engine)              # โรงงานผลิต session
 
 class Base(DeclarativeBase):                          # ทุก model สืบทอดจากตัวนี้
