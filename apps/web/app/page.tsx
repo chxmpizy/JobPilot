@@ -1,5 +1,6 @@
 import Image, { type ImageProps } from "next/image";
 import { Button } from "@repo/ui/components/button";
+import application_form from "./applications/application-form";
 
 type Props = Omit<ImageProps, "src"> & {
   srcLight: string;
