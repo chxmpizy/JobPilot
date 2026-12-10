@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from app.routers.applications import router as applications_router
 
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.routers.auth import router as auth_router
 
 app = FastAPI(title="JobPilot API", version="0.1.0")
 
@@ -19,6 +19,7 @@ app.add_middleware(
 )
 
 app.include_router(applications_router)
+app.include_router(auth_router)
 
 @app.get("/health")
 async def health() -> dict[str, str]:

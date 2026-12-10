@@ -21,3 +21,6 @@ pytest==9.2.0
 
 # HTTP client ที่ TestClient ของ FastAPI ใช้ยิง request ตอน test (ใช้ตอนพัฒนาเท่านั้น)
 httpx==0.29.0
+
+pyjwt==2.15.1
+pwdlib[argon2]==0.4.2
