@@ -1,19 +1,35 @@
 /* Tailwind, the shared theme and shadcn tokens all come from @repo/ui. */
 @import "@repo/ui/globals.css";
 
-.imgDark {
-  display: none;
+/* สีประจำสถานะ (ปรับให้สว่างขึ้นเพื่ออ่านง่ายบนพื้นมืด) ใช้เป็น class ได้ เช่น bg-status-applied */
+@theme inline {
+    --color-status-interested: #8a94a6;
+    --color-status-applied: #5b7cfa;
+    --color-status-interview: #f2b33d;
+    --color-status-offer: #34c38f;
+    --color-status-rejected: #e5675c;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-
-  .imgLight {
-    display: none;
-  }
-  .imgDark {
-    display: unset;
-  }
+/* ธีมมืดตามแบบอ้างอิง: พื้นน้ำเงินเกือบดำ แผงสีเทาเข้ม สีหลักน้ำเงิน */
+:root {
+    color-scheme: dark; /* ให้ช่องวันที่ dropdown และ scrollbar ของเบราว์เซอร์เป็นสีมืดด้วย */
+    --background: #0b0d12;
+    --foreground: #f3f4f7;
+    --card: #15171e;
+    --card-foreground: #f3f4f7;
+    --popover: #15171e;
+    --popover-foreground: #f3f4f7;
+    --primary: #4f6bea;
+    --primary-foreground: #ffffff;
+    --secondary: #1c1f28;
+    --secondary-foreground: #e6e8ee;
+    --muted: #1c1f28;
+    --muted-foreground: #8b91a1;
+    --accent: #1c1f28;
+    --accent-foreground: #f3f4f7;
+    --destructive: #e5675c;
+    --border: #252935;
+    --input: #2c3140;
+    --ring: #5b7cfa;
+    --radius: 0.5rem;
 }

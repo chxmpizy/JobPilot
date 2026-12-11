@@ -1,10 +1,12 @@
-"""ใส่ใบสมัครตัวอย่าง 10 รายการ รันจาก apps/api: python seed.py"""
+"""ใส่ใบสมัครตัวอย่าง 10 รายการให้ผู้ใช้ที่สมัครไว้แล้ว รันจาก apps/api: python seed.py you@example.com"""
+import sys
 from datetime import date, timedelta
 
 from sqlalchemy import func, select
 
 from app.db import SessionLocal
 from app.models.application import Application
+from app.models.user import User
 
 # (บริษัทสมมติ, ตำแหน่ง, สถานะ, สมัครไปแล้วกี่วัน) None = ยังไม่ได้สมัคร
 SAMPLES = [
@@ -21,13 +23,17 @@ SAMPLES = [
 ]
 
 
-def seed() -> None:
+def seed(email: str) -> None:
     with SessionLocal() as db:
         user = db.scalar(select(User).where(User.email == email.lower()))
         if user is None:
             print(f"ไม่พบผู้ใช้ {email} สมัครผ่าน /auth/register ก่อน")
             return
-        existing = db.scalar(select(func.count()).select_from(Application))
+
+        # นับเฉพาะใบสมัครของคนนี้ ถ้าบัญชีอื่นมีข้อมูลก็ยัง seed ให้บัญชีนี้ได้
+        existing = db.scalar(
+            select(func.count()).select_from(Application).where(Application.user_id == user.id)
+        )
         if existing:
             print(f"มีข้อมูลอยู่แล้ว {existing} รายการ ไม่ได้เพิ่มอะไร")
             return
@@ -45,7 +51,7 @@ def seed() -> None:
             for number, (company, position, status, days_ago) in enumerate(SAMPLES, start=1)
         )
         db.commit()
-        print(f"เพิ่มใบสมัครตัวอย่าง {len(SAMPLES)} รายการแล้ว")
+        print(f"เพิ่มใบสมัครตัวอย่าง {len(SAMPLES)} รายการให้ {user.email} แล้ว")
 
 
 if __name__ == "__main__":

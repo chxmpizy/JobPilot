@@ -6,6 +6,12 @@ export type Application = {
     company: string;
     position: string;
     status: Status;
-    url : string | null;
+    url: string | null;
     applied_at: string | null;
-  };
+};
+
+export type User = {
+    id: number;
+    name: string;
+    email: string;
+};
