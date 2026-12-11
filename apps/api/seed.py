@@ -23,6 +23,10 @@ SAMPLES = [
 
 def seed() -> None:
     with SessionLocal() as db:
+        user = db.scalar(select(User).where(User.email == email.lower()))
+        if user is None:
+            print(f"ไม่พบผู้ใช้ {email} สมัครผ่าน /auth/register ก่อน")
+            return
         existing = db.scalar(select(func.count()).select_from(Application))
         if existing:
             print(f"มีข้อมูลอยู่แล้ว {existing} รายการ ไม่ได้เพิ่มอะไร")
@@ -31,6 +35,7 @@ def seed() -> None:
         today = date.today()
         db.add_all(
             Application(
+                user_id=user.id,
                 company=company,
                 position=position,
                 status=status,
@@ -44,4 +49,6 @@ def seed() -> None:
 
 
 if __name__ == "__main__":
-    seed()
+    if len(sys.argv) != 2:
+        sys.exit("วิธีใช้: python seed.py you@example.com")
+    seed(sys.argv[1])

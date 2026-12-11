@@ -12,7 +12,7 @@ def hash_password (password : str) -> str :
     return password_hash.hash(password)
 
 def verify_password (password : str , hashed : str) -> bool:
-    return password_hash.verify(password , hash_password)
+    return password_hash.verify(password , hashed)
 
 def create_access_token (user_id : int) -> str :
     expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)

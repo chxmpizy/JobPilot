@@ -28,10 +28,16 @@ def client():
 
     app.dependency_overrides[get_db] = get_test_db    # สลับฐานข้อมูลจริงเป็นฐานข้อมูล test
     with TestClient(app) as test_client:
+        login_as(test_client, "ann@example.com")     
         yield test_client
     app.dependency_overrides.clear()
     Base.metadata.drop_all(engine)
 
+def login_as(test_client, email):
+    """สมัครแล้ว login หลังจากนี้ test_client จะส่ง cookie ของคนนี้ไปทุก request"""
+    account = {"name": email.split("@")[0], "email": email, "password": "password123"}
+    test_client.post("/auth/register", json=account)
+    test_client.post("/auth/login", json=account).raise_for_status()
 
 @pytest.fixture
 def make_application(client):
@@ -45,3 +51,17 @@ def make_application(client):
         return client.put(f"/applications/{created['id']}", json={**data, "status": status}).json()
 
     return _make
+
+@pytest.fixture
+def other_client(client):
+    """ผู้ใช้อีกคน ใช้ทดสอบว่าเห็นข้อมูลของกันและกันไม่ได้"""
+    with TestClient(app) as test_client:
+        login_as(test_client, "bob@example.com")
+        yield test_client
+
+
+@pytest.fixture
+def anonymous_client(client):
+    """ยังไม่ได้ login"""
+    with TestClient(app) as test_client:
+        yield test_client
