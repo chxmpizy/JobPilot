@@ -22,7 +22,8 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="th" className={cn("font-sans antialiased", plexThai.variable)}>
+        // data-scroll-behavior="smooth": ตอนเปลี่ยนหน้า Next.js จะข้ามไปทันที ไม่เลื่อนนุ่มทั้งหน้า (ตาม docs ของ Next.js 16)
+        <html lang="th" data-scroll-behavior="smooth" className={cn("font-sans antialiased", plexThai.variable)}>
             <body>{children}</body>
         </html>
     );

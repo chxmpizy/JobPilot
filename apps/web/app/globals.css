@@ -33,3 +33,11 @@
     --ring: #5b7cfa;
     --radius: 0.5rem;
 }
+
+/* เลื่อนนุ่ม ๆ เวลากดลิงก์ไปหัวข้อในหน้าเดียวกัน (#features, #faq)
+   ปิดให้คนที่ตั้งค่าเครื่องว่าลดการเคลื่อนไหว (prefers-reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}

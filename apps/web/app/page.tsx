@@ -3,7 +3,15 @@ import { redirect } from "next/navigation";
 import { CONTENT, Lang } from "./_components/home/content";
 import HomeFooter from "./_components/home/home-footer";
 import HomeHeader from "./_components/home/home-header";
-import { Faq, Features, FinalCta, Hero, Problem, Steps } from "./_components/home/sections";
+import { HomeMotion } from "./_components/home/motion";
+import {
+    Faq,
+    Features,
+    FinalCta,
+    Hero,
+    Problem,
+    Steps,
+} from "./_components/home/sections";
 import { getOptionalMe } from "./libs/server-api";
 
 type Props = { searchParams: Promise<{ lang?: string | string[] }> };
@@ -29,18 +37,20 @@ const Home = async (props: Props) => {
     const t = CONTENT[lang];
 
     return (
-        <div lang={lang} className="min-h-svh">
-            <HomeHeader lang={lang} t={t} />
-            <main>
-                <Hero t={t} />
-                <Problem t={t} />
-                <Features t={t} />
-                <Steps t={t} />
-                <Faq t={t} />
-                <FinalCta t={t} />
-            </main>
-            <HomeFooter lang={lang} t={t} />
-        </div>
+        <HomeMotion>
+            <div lang={lang} className="min-h-svh">
+                <HomeHeader lang={lang} t={t} />
+                <main>
+                    <Hero t={t} />
+                    <Problem t={t} />
+                    <Features t={t} />
+                    <Steps t={t} />
+                    <Faq t={t} />
+                    <FinalCta t={t} />
+                </main>
+                <HomeFooter lang={lang} t={t} />
+            </div>
+        </HomeMotion>
     );
 };
 
